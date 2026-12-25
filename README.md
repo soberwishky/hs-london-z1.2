@@ -11,16 +11,35 @@ Unofficial fan tool, not affiliated with Jet Lag: The Game or TfL.
 3. Under ‘Build and deployment’, choose ‘Deploy from a branch’, then `main` and `/ (root)`, and save.
 4. Open the address GitHub shows. Live location needs `https`, which GitHub Pages provides.
 
-## Optional: Google Maps check
+## Google Maps check (optional)
 
-Without a key, the app uses the lists in `data.json`. With one, it asks Google for the places nearest the players.
+The app works without this. It has its own lists of museums, parks, embassies and so on, but they do not always match Google Maps.
 
-1. In Google Cloud, create a project, turn on billing and enable ‘Places API (New)’.
-2. Create an API key. Under application restrictions choose ‘Websites’ and add `https://YOUR-NAME.github.io/*`. Under API restrictions choose ‘Places API (New)’ only.
-3. Set a daily quota for the API, so a leaked key cannot run up a bill.
-4. On each phone, open Game, then ‘Add Google key’. Never put the key in this repository.
+If you add a Google key, the app looks up the nearest place on Google Maps when someone asks a question such as ‘Is your nearest museum the same as mine?’. It counts only places with 5 or more reviews. If the lookup fails, it goes back to its own lists.
 
-A lookup sends that phone’s location to Google, and the seekers’ location when a hider checks a question. The app stores no Google names or coordinates, only place IDs. Google’s [terms](https://cloud.google.com/maps-platform/terms) and [privacy policy](https://policies.google.com/privacy) apply.
+### Get a key
+
+One person does this, on a computer, in [Google Cloud](https://console.cloud.google.com).
+
+1. Create a project and set up billing. Google asks for a payment card, but the first 1,000 lookups each month are free.
+2. Turn on ‘Places API (New)’.
+3. Create an API key and limit what it can do:
+   - **Websites:** allow only `https://YOUR-NAME.github.io/*`
+   - **APIs:** allow only ‘Places API (New)’
+4. Set a daily limit on the number of requests, so a leaked key cannot run up a large bill.
+
+### Add it to each phone
+
+1. Send the key to the other players privately. **Do not put it in this repository**, because anyone can read it here.
+2. On each phone, open the app and go to **Game**, then **Google Maps check**, then **Add Google key**.
+
+The key stays on that phone. The app never adds it to links or backups.
+
+### Privacy
+
+- Each lookup sends a location to Google: the location of the phone, and also the seekers’ location when a hider checks an answer.
+- The app does not save place names or coordinates from Google, only Google’s ID for each place.
+- Google’s [terms](https://cloud.google.com/maps-platform/terms) and [privacy policy](https://policies.google.com/privacy) apply.
 
 ## Sources
 
