@@ -43,6 +43,7 @@ The key stays on that phone. The app never adds it to links or backups.
 
 ## Sources
 
-- Places and boroughs © OpenStreetMap contributors, under the Open Database Licence.
+- Places, canals and railways © OpenStreetMap contributors, under the Open Database Licence.
+- Borough, constituency and ward boundaries: Office for National Statistics, licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024.
 - Network data from TfL via tfl-ts and Oliver O’Brien’s maps.
 - Expansion cards summarised from the players’ ‘Hider Deck’ list by u/Jim777PS3 and @d_ph.

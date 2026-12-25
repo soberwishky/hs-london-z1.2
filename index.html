@@ -19,7 +19,7 @@ html,body{height:100%}
 body{margin:0;background:var(--top);color:var(--ink);font:16px/1.45 Cabin,"Gill Sans","Trebuchet MS",sans-serif;display:grid;grid-template:auto minmax(0,1fr) var(--p,58%)/minmax(0,1fr);transition:grid-template-rows .32s cubic-bezier(.25,.9,.3,1);grid-template-areas:"top" "map" "panel";overflow:hidden}
 body.nomap{grid-template-rows:auto 0 minmax(0,1fr);transition:none}body.sizing{transition:none}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
-header{position:sticky;top:0;grid-area:top;background:var(--top);color:#fff;padding:9px 14px;display:flex;gap:8px;align-items:center;z-index:3}
+body.hider{--top:light-dark(#7a1f55,#4a1234)}header{position:sticky;top:0;grid-area:top;background:var(--top);color:#fff;padding:9px 14px;display:flex;gap:8px;align-items:center;z-index:3}
 #lead{flex:1;line-height:1.1}h1{font-size:14px;margin:0;font-weight:400;white-space:nowrap;opacity:.85;line-height:1.2}
 #clock{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}#clock b{font-size:29px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}#clock span{font-size:14px;opacity:.85;white-space:nowrap}
 #map{grid-area:map;position:relative;overflow:hidden;background:var(--land)}
