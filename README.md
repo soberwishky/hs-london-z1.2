@@ -6,7 +6,7 @@ Unofficial fan tool, not affiliated with Jet Lag: The Game or TfL.
 
 ## Put it online with GitHub Pages
 
-1. Upload `index.html`, `app.js`, `rules.js` and `data.json` to the top level of a public repository.
+1. Upload all the files in this folder, icons included, to the top level of a public repository.
 2. Open Settings, then Pages.
 3. Under ‘Build and deployment’, choose ‘Deploy from a branch’, then `main` and `/ (root)`, and save.
 4. Open the address GitHub shows. Live location needs `https`, which GitHub Pages provides.

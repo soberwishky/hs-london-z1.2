@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<style>.bg{fill:#f3f6ec}.l{fill:none;stroke-width:46;stroke-linecap:round;stroke-linejoin:round}.r{stroke:#ff5a4f}.b{stroke:#38b3cc}.s{fill:#f3f6ec;stroke:#12355b;stroke-width:15}.gap{fill:#f3f6ec;stroke:#f3f6ec;stroke-width:62;stroke-linejoin:round}.e{fill:#fff;stroke:#12355b;stroke-width:20;stroke-linejoin:round}
+@media(prefers-color-scheme:dark){.bg{fill:#12355b}.b{stroke:#7fd0e0}.s{fill:#12355b;stroke:#fff}.gap{fill:#12355b;stroke:#12355b;stroke-width:24}.e{stroke:none}}</style>
+<path class="bg" d="M0 0h512v512H0z"/>
+<path class="l r" d="M-20 400H110L400 112H540"/><path class="l b" d="M-20 112H112L400 400H540"/>
+<circle class="s" cx="60" cy="112" r="27"/><circle class="s" cx="60" cy="400" r="27"/><circle class="s" cx="452" cy="112" r="27"/><circle class="s" cx="452" cy="400" r="27"/>
+<g transform="translate(256 256)"><path class="gap" d="M-176 0C-116-82-58-104 0-104S116-82 176 0C116 82 58 104 0 104S-116 82-176 0z"/><path class="e" d="M-176 0C-116-82-58-104 0-104S116-82 176 0C116 82 58 104 0 104S-116 82-176 0z"/><circle r="70" fill="#1c63d5"/><circle r="34" fill="#10263d"/><circle cx="24" cy="-25" r="16" fill="#fff"/></g>
+</svg>

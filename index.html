@@ -3,6 +3,7 @@
 <title>Hide and seek companion</title>
 <meta name="claude:search" content="A phone companion for playing Jet Lag style hide and seek in London Zones 1 and 2, with the app’s own card deck or your physical cards. Seekers log questions on a transit map and it strikes out stations that no longer fit. The hider gets a 100-card deck, answer suggestions and a hiding clock. Blue Thames, pale green land, red stations and illustrated playing cards. Also known as a hide + seek map tool, hider deck or transit game tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Hide &amp; Seek"><meta name="theme-color" content="#12355b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&display=swap">
 <script>try{const m=localStorage.getItem("hide-seek-ldn-1-mode");if(m)document.documentElement.dataset.mode=m}catch{}</script>
 <style>
@@ -15,10 +16,10 @@
 :root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}b,strong{font-weight:700}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Cabin,"Gill Sans","Trebuchet MS",sans-serif;display:grid;grid-template:auto minmax(170px,42%) minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"top" "map" "panel" "tabs";overflow:hidden}
+body{margin:0;background:var(--top);color:var(--ink);font:16px/1.45 Cabin,"Gill Sans","Trebuchet MS",sans-serif;display:grid;grid-template:auto minmax(170px,42%) minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"top" "map" "panel" "tabs";overflow:hidden}
 body.nomap{grid-template-rows:auto 0 minmax(0,1fr) auto}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
-header{grid-area:top;background:var(--top);color:#fff;padding:9px 14px;display:flex;gap:8px;align-items:center;z-index:3}
+header{position:sticky;top:0;grid-area:top;background:var(--top);color:#fff;padding:9px 14px;display:flex;gap:8px;align-items:center;z-index:3}
 #lead{flex:1;line-height:1.1}h1{font-size:14px;margin:0;font-weight:400;white-space:nowrap;opacity:.85;line-height:1.2}
 #clock{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}#clock b{font-size:29px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}#clock span{font-size:14px;opacity:.85;white-space:nowrap}
 #map{grid-area:map;position:relative;overflow:hidden;background:var(--land)}
@@ -60,7 +61,8 @@ dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:m
 .alert{background:color-mix(in srgb,var(--hot) 13%,var(--bg));border:2px solid var(--hot);border-radius:20px;padding:14px 16px;margin:0 0 18px}.alert .row{margin-bottom:0}nav button{position:relative}.badge{position:absolute;top:2px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:var(--onhot);font:700 14px/20px Cabin,sans-serif;text-align:center}
 .log li{flex-wrap:wrap}.log li>div{flex:1 1 100%}main a,dialog a{color:var(--hot);display:inline-block;padding:8px 0}
 details{margin:14px 0}summary{cursor:pointer;font-weight:500;min-height:44px;padding:10px 0}
-@media(max-width:400px){header{gap:6px}header button{padding:6px 11px}#pasteb span,h1 span{display:none}}
+/* Phones: no title, clock above its label. The top is left clear because iPhone Safari blurs the first few pixels under the status bar. */
+@media(max-width:679px){header{gap:6px;padding:16px 14px 10px}header button{padding:6px 11px}#pasteb span{display:none}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#clock{flex-direction:column;gap:1px;flex-wrap:nowrap}#clock span{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:680px){body,body.nomap{grid-template:auto minmax(0,1fr) auto/minmax(0,1.15fr) minmax(330px,1fr);grid-template-areas:"top top" "map panel" "map tabs"}main,body.nomap main{margin:0;border-radius:0;padding:24px 24px 32px;box-shadow:none}header{padding:10px 20px}#pick{bottom:12px}}
 </style></head><body>
 <header><div id="lead"><h1>Hide and seek<span> companion</span></h1><div id="clock"><b data-t="clock">–:––</b><span data-t="phase"></span></div></div><button data-a="role" id="role"></button><button data-a="paste" id="pasteb" aria-label="Paste message"><svg class="i" viewBox="0 0 24 24"><path d="M9 4H6v17h12V4h-3M9 2h6v5H9zM9 12h6M9 16h4"/></svg><span>Paste message</span></button><button data-a="theme" id="theme" aria-label="Switch light or dark mode"></button></header>
