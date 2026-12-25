@@ -24,7 +24,7 @@ One person does this, on a computer, in [Google Cloud](https://console.cloud.goo
 1. Create a project and set up billing. Google asks for a payment card, but the first 1,000 lookups each month are free.
 2. Turn on ‘Places API (New)’.
 3. Create an API key and limit what it can do:
-   - **Websites:** allow only `https://YOUR-NAME.github.io/*`
+   - **Websites:** allow only `https://soberwishky.github.io/*`
    - **APIs:** allow only ‘Places API (New)’
 4. Set a daily limit on the number of requests, so a leaked key cannot run up a large bill.
 
