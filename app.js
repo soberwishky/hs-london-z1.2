@@ -61,6 +61,7 @@ const recalc=()=>{const done=S.qs.filter(q=>settled(q)&&!q.old);cand=ST.filter(s
 // ---------- state, saving, undo
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const change=f=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();f();S.practice&&S.touched;save();render()};
+const touch=()=>matchMedia('(pointer:coarse)').matches;
 const toast=t=>{$('#toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',2600)};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const r=crypto.getRandomValues(new Uint32Array(1))[0]/2**32,j=Math.floor(r*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const newDeck=()=>shuffle(Object.entries(CARDS).flatMap(([k,c])=>Array(c.c+(S?.exp&&c.xc||0)).fill(k)));
@@ -291,7 +292,7 @@ function render(){S.traps=S.traps.map(x=>typeof x==='number'?{i:x,t:Date.now(),a
  $('#role').innerHTML=ic(S.role)+(S.role==='seek'?'Seeker':'Hider');$('#role').setAttribute('aria-label','Playing as '+S.role+'er. Switch role');document.body.classList.toggle('nomap',U.tab==='hand'||U.tab==='game');
  $('#tabs').innerHTML=tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" aria-current="${k===U.tab}">${ic({ask:'ask',curse:'curse'}[k]||k)}${n}${k==='hand'&&over()?`<i class="badge" aria-label="${over()} over the limit">${over()}</i>`:''}</button>`).join('');
  navN=tabs.length;const nv=$('#tabs');nv.style.setProperty('--n',navN);if(!navAt)nv.style.setProperty('--i',tabs.findIndex(t=>t[0]===U.tab));
- const id=document.activeElement?.id,m=$('#panel');m.innerHTML=T[U.tab]();if(id&&m.querySelector('#'+CSS.escape(id)))document.getElementById(id).focus({preventScroll:true});if(render.tab!==U.tab){if(render.tab&&size==='map')setSize('mid',1);m.scrollTop=0;render.tab=U.tab}
+ const id=document.activeElement?.id,m=$('#panel');m.innerHTML=T[U.tab]();const fe=id&&m.querySelector('#'+CSS.escape(id));if(fe&&!(touch()&&fe.matches('select')))fe.focus({preventScroll:true});if(render.tab!==U.tab){if(render.tab&&size==='map')setSize('mid',1);m.scrollTop=0;render.tab=U.tab}
  $('#count').innerHTML=S.role==='seek'?`<b>${cand.length}</b><span>station${cand.length===1?'':'s'} left</span>`:'';pick();tick();draw()}
 
 // ---------- optional Google Places check (own website only)
@@ -356,7 +357,8 @@ let navN=5,navAt=null,navEnd=0;
  n.addEventListener('click',e=>{if(Date.now()-navEnd<350){e.stopPropagation();e.preventDefault()}},true)}
 
 // ---------- dialogs and actions
-const openDlg=h=>{const d=$('#dlg');d.className='';d.innerHTML=h;d.open||d.showModal()};
+// On touch screens a menu or keyboard opens as soon as the page focuses it, so dialogs start on their heading instead.
+const openDlg=h=>{const d=$('#dlg');d.className='';d.innerHTML=h;const t=touch()&&d.querySelector('h2');if(t){t.tabIndex=-1;t.autofocus=true;d.open&&t.focus()}d.open||d.showModal()};
 const rowEnd=(a,t,x='')=>`<div class="row"><button class="go" data-a="${a}" ${x}>${t}</button><button data-a="close">Cancel</button></div>`;
 function readPos(t){let m=String(t).match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/)||String(t).match(/(-?\d{1,2}\.\d+)\s*(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i);if(m){const p=[+m[1],+m[2]];return p[0]>51.2&&p[0]<51.8&&Math.abs(p[1])<.6?p:null}const s=ST.find(s=>s.n.toLowerCase()===String(t).trim().toLowerCase())||ST.find(s=>s.n.toLowerCase().startsWith(String(t).trim().toLowerCase()||'~'));return s?[s.la,s.lo]:null}
 function payFor(n,of,not,then,mins=0){pays=null;const curse=CARDS[S.hand[not]]?.t==='c',l=S.hand.map((k,i)=>[k,i]).filter(([k,i])=>i!==not&&!(curse&&['nil','disme'].includes(k))&&(!of||k===of||CARDS[k].t===of&&!(of==='p'&&['trap','disme','nil','move'].includes(k)))&&(!mins||val(CARDS[k])));if(mins?l.reduce((a,[k])=>a+val(CARDS[k]),0)<mins:l.length<n)return toast('You do not have the cards to pay for that');pays={n,then,not,mins};openDlg(`<h2>${mins?`Discard at least ${mins} minutes`:`Choose ${n} card${n>1?'s':''} to discard`}</h2>${l.map(([k,i])=>`<label class="ck"><input type="checkbox" name="pay" id="pay${i}" value="${i}">${esc(cname(k))}</label>`).join('')}${rowEnd('payok','Discard and play')}`)}
@@ -432,7 +434,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&S&&D)A[b.dataset.a](b.dataset.v,b.dataset.x)});
 let down=false;addEventListener('mousedown',()=>down=true,true);addEventListener('mouseup',()=>down=false,true);
 const later=()=>down?addEventListener('mouseup',()=>setTimeout(render,40),{once:true}):setTimeout(render,40);
-document.addEventListener('change',e=>{const c=e.target.dataset?.c,v=e.target.value;if(!c||!D)return;if(S.live&&e.target.matches('select'))e.target.blur();
+document.addEventListener('change',e=>{const c=e.target.dataset?.c,v=e.target.value;if(!c||!D)return;if((S.live||touch())&&e.target.matches('select'))e.target.blur();
  if(c==='mode')setMode(v);else if(c==='size')change(()=>S.size=v);else if(c==='own')setDeck(v);else if(c==='skp'){const t=train(),x=+e.target.dataset.v,k=new Set(t.skip);e.target.checked?k.delete(x):k.add(x);U.skp=[...k];render()}else if(['line','trn','nxt','lst'].includes(c)){U[c]=+v;if(c!=='lst')U.skp=U.lst=null;if(c==='line'||c==='trn')U.nxt=null;if(c==='line')U.trn=null;render()}else if(c==='pv')(U.pv??={})[e.target.dataset.v]=v;else if(c==='net')change(()=>S.nets[e.target.dataset.v]=e.target.checked?1:0);else if(c==='end')change(()=>S.end=e.target.checked);
  else if(c==='pk')placesDlg(v);else if(c==='pf')placesDlg($('#pk').value,v);else if(c==='poff'){const k=e.target.dataset.k,id=e.target.dataset.v;change(()=>{const o=new Set(S.off[k]||[]);e.target.checked?o.delete(id):o.add(id);S.off[k]=[...o]})}
  else{U[c]=c==='key'?v:v===''?null:+v;if(c==='key')U.len=null;e.target.matches('input')?later():render()}});
