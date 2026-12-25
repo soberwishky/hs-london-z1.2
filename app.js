@@ -21,7 +21,9 @@ const inRing=(p,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){cons
 const area=p=>{const k=p[0].toFixed(4)+','+p[1].toFixed(4);if(!(k in pcache))pcache[k]=polys.find(d=>d.p.some(q=>inRing(p,q[0])&&!q.slice(1).some(h=>inRing(p,h))))||null;return pcache[k]};
 // Areas (borough, constituency, ward, landmass) and lines (borders, railways). Lookups are remembered, as the same points come up often.
 let LY={};const lc=new Map(),memo=(k,p,f)=>{const i=k+p[0].toFixed(3)+','+p[1].toFixed(3);if(!lc.has(i)){if(lc.size>60000)lc.clear();lc.set(i,f())}return lc.get(i)};
-const within=(k,p)=>memo(k,p,()=>(LY[k]||[]).find(d=>p[0]>=d.bb[0]&&p[0]<=d.bb[2]&&p[1]>=d.bb[1]&&p[1]<=d.bb[3]&&d.p.some(q=>inRing(p,q[0])&&!q.slice(1).some(h=>inRing(p,h))))||null);
+const within=(k,p)=>memo(k,p,()=>(LY[k]||[]).find(d=>p[0]>=d.bb[0]&&p[0]<=d.bb[2]&&p[1]>=d.bb[1]&&p[1]<=d.bb[3]&&d.p.some(q=>inRing(p,q[0])&&!q.slice(1).some(h=>inRing(p,h))))||(k==='m'?null:closest(k,p)));
+// Boundaries are slightly simplified, so a point in a hairline gap between two areas belongs to the nearer one. Farther off, it is unknown.
+const closest=(k,p)=>{let b=null,m=.05**2;for(const d of LY[k]||[]){if(p[0]<d.bb[0]-.05||p[0]>d.bb[2]+.05||p[1]<d.bb[1]-.05||p[1]>d.bb[3]+.05)continue;for(const q of d.p)for(const r of q)for(let i=1;i<r.length;i++){const x=segD(p,r[i-1],r[i]);if(x<m){m=x;b=d}}}return b};
 const segD=(p,a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1)));return (p[0]-a[0]-t*x)**2+(p[1]-a[1]-t*y)**2};
 const toLine=(k,p)=>memo(k,p,()=>{let m=1e9;for(const l of LY[k]||[])for(let i=1;i<l.length;i++){const d=segD(p,l[i-1],l[i]);if(d<m)m=d}return m<1e9?Math.sqrt(m):null});
 const inPlay=s=>[...s.nets].some(n=>S.nets[n]);
